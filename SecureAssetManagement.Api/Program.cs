@@ -1,10 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using SecureAssetManagement.Api.Data;
+using SecureAssetManagement.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Register services
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<AuthService>();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(

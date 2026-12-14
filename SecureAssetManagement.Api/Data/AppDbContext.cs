@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SecureAssetManagement.Api.Models;
 
 namespace SecureAssetManagement.Api.Data;
@@ -12,6 +11,8 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Asset> Assets { get; set; }
+
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
